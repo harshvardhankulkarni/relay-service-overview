@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relay · Service overview</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="data:,">
+<script type="module" src="/app.mjs"></script>
+</head>
+<body>
+<header><nav>
+<strong><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#315ff4"/><path stroke="white" stroke-linecap="round" stroke-width="3.5" d="M7 20l4-9m3 13 7-16m0 13 4-9"/></svg>Relay</strong>
+<span class="crumb">Operations</span>
+<button id="quality"><i data-icon="info"></i>Data notes</button>
+<button id="export"><i data-icon="download"></i>Export CSV</button>
+</nav></header>
+<main>
+<div class="heading">
+<h1>Service overview</h1>
+<div class="filters">
+<label><i data-icon="layers"></i><select id="service" aria-label="Service"><option value="">All services</option></select></label>
+<button id="range"><i data-icon="calendar"></i><span>Dates</span><i data-icon="down"></i></button>
+</div></div>
+<div id="status" role="status">Loading usage…</div>
+<div id="dashboard" hidden>
+<section id="cards" aria-label="Usage totals"></section>
+<section class="panel">
+<div class="bar"><h2>Daily trends</h2><div id="switch"></div></div>
+<div id="plot" tabindex="0" aria-label="Daily values. Use left and right arrow keys to inspect dates."></div>
+<div id="alert" hidden></div>
+</section>
+<section class="panel table">
+<div class="bar"><h2>Service breakdown <small id="count"></small></h2>
+<label><i data-icon="search"></i><input type="search" placeholder="Search services" aria-label="Search services" id="query"></label></div>
+<div class="scroll"><table><thead><tr><th>Service</th><th>Requests</th><th>Errors</th><th>Error rate</th><th title="Latest selected day's 95th percentile">Latest p95</th><th>Cost (USD)</th><th>Daily error rate</th></tr></thead><tbody></tbody></table></div>
+</section>
+<p id="coverage"></p>
+</div>
+</main>
+<dialog id="notes"><h2>Data notes · full dataset</h2><ul></ul><form method="dialog"><button>Close</button></form></dialog>
+<dialog id="dates"><h2>Date range</h2><form id="period">
+<p><button type="button" data-days="7">Last 7 days</button><button type="button" data-days="14">Last 14 days</button><button type="button" data-days="30">All dates</button></p>
+From <input type="date" id="start" required aria-label="From"> to <input type="date" id="end" required aria-label="To">
+<footer><button type="button" id="cancel">Cancel</button><button class="primary">Apply</button></footer></form></dialog>
+</body></html>
